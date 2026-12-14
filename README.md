@@ -1,2 +1,2 @@
-# toggle-assignment
-Toggle assignment project
+# toggl-assignment
+Toggl assignment project
