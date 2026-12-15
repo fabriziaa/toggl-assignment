@@ -152,6 +152,7 @@ function CollapsedCard({ item }: { item: ReviewItem }) {
               <>
                 <b>{change.label}</b>
                 <span style={{ color: 'var(--t-dim)' }}> · {change.detail}</span>
+                {change.device === 'phone' && <span style={{ color: 'var(--t-dim)' }}> · on phone</span>}
               </>
             ) : status === 'dismissed' ? (
               <>

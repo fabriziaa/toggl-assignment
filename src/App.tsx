@@ -2,6 +2,7 @@ import { Button, Group, Text } from '@mantine/core';
 import { IconRefresh } from '@tabler/icons-react';
 import { useStore } from './store';
 import WebApp from './web/WebApp';
+import PhoneApp from './phone/PhoneApp';
 
 export default function App() {
   const reset = useStore((s) => s.reset);
@@ -21,9 +22,18 @@ export default function App() {
         </Group>
       </header>
       <div className="proto-stage">
-        <div className="browser">
-          <WebApp />
-        </div>
+        <section className="device" style={{ flex: 1, minWidth: 0 }}>
+          <div className="device-label">Laptop · web</div>
+          <div className="browser">
+            <WebApp />
+          </div>
+        </section>
+        <section className="device" style={{ width: 390, flexShrink: 0 }}>
+          <div className="device-label">Phone</div>
+          <div className="phone-frame">
+            <PhoneApp />
+          </div>
+        </section>
       </div>
     </div>
   );
