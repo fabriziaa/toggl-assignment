@@ -410,7 +410,7 @@ function GapCard({ issue }: { issue: GapIssue }) {
   const applyFix = useStore((s) => s.applyFix);
   const dismissIssue = useStore((s) => s.dismissIssue);
   const setPreview = useStore((s) => s.setPreview);
-  const [answer, setAnswer] = useState<'all' | 'part' | null>(null);
+  const [answer, setAnswer] = useState<'all' | 'part' | 'break' | null>(null);
   const [from, setFrom] = useState(fmtClock(issue.start));
   const [to, setTo] = useState(fmtClock(Math.min(issue.start + 60, issue.end)));
 
@@ -440,7 +440,7 @@ function GapCard({ issue }: { issue: GapIssue }) {
         <Button variant={answer === 'part' ? 'filled' : 'default'} radius="xl" onClick={() => setAnswer('part')}>
           Part of it…
         </Button>
-        <Button variant="default" radius="xl" onClick={() => dismissIssue(issue)}>
+        <Button variant={answer === 'break' ? 'filled' : 'default'} radius="xl" onClick={() => setAnswer('break')}>
           No, it was a break
         </Button>
       </Group>
@@ -455,7 +455,11 @@ function GapCard({ issue }: { issue: GapIssue }) {
           )}
         </Group>
       )}
-      <Actions issue={issue} disabled={!fix} onApply={() => fix && applyFix({ ...fix, device: 'web' })} />
+      <Actions
+        issue={issue}
+        disabled={answer === 'break' ? false : !fix}
+        onApply={() => (answer === 'break' ? dismissIssue(issue) : fix && applyFix({ ...fix, device: 'web' }))}
+      />
     </CardShell>
   );
 }
