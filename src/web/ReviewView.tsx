@@ -233,22 +233,34 @@ function ActiveCard({ item, now }: { item: ReviewItem; now: number }) {
   return <GapCard issue={item.issue} />;
 }
 
-function Actions({ onApply, applyLabel, issue, rightLabel }: { onApply: () => void; applyLabel: string; issue: Issue; rightLabel?: string }) {
+function Actions({
+  onApply,
+  disabled,
+  issue,
+  dismissLabel,
+}: {
+  onApply: () => void;
+  disabled?: boolean;
+  issue: Issue;
+  dismissLabel?: string;
+}) {
   const skipIssue = useStore((s) => s.skipIssue);
   const dismissIssue = useStore((s) => s.dismissIssue);
   return (
     <Group gap="sm">
-      <Button size="md" onClick={onApply}>
-        {applyLabel}
-      </Button>
-      <Button size="md" variant="default" onClick={() => skipIssue(issue.id)}>
-        Skip for now
-      </Button>
-      {rightLabel && (
-        <Anchor component="button" size="sm" ml="auto" onClick={() => dismissIssue(issue)}>
-          {rightLabel}
+      {dismissLabel && (
+        <Anchor component="button" size="sm" onClick={() => dismissIssue(issue)}>
+          {dismissLabel}
         </Anchor>
       )}
+      <Group gap="sm" ml="auto">
+        <Button size="md" variant="default" onClick={() => skipIssue(issue.id)}>
+          Skip for now
+        </Button>
+        <Button size="md" disabled={disabled} onClick={onApply}>
+          Apply
+        </Button>
+      </Group>
     </Group>
   );
 }
@@ -316,9 +328,9 @@ function RunawayCard({ issue, now }: { issue: RunawayIssue; now: number }) {
       )}
       <Actions
         issue={issue}
-        applyLabel={end !== null ? `Stop at ${fmtClock(end)}` : 'Stop'}
+        disabled={!fix}
         onApply={() => fix && applyFix({ ...fix, device: 'web' })}
-        rightLabel="It really ran this long"
+        dismissLabel="It really ran this long"
       />
     </CardShell>
   );
@@ -387,9 +399,8 @@ function OverlapCard({ issue }: { issue: OverlapIssue }) {
       </Radio.Group>
       <Actions
         issue={issue}
-        applyLabel={choice === 'merge' ? 'Apply merge' : choice === 'trim' ? 'Apply trim' : 'Keep both'}
         onApply={() => (fix ? applyFix({ ...fix, device: 'web' }) : dismissIssue(issue))}
-        rightLabel="This is right, don't flag"
+        dismissLabel="This is right, don't flag"
       />
     </CardShell>
   );
@@ -398,7 +409,6 @@ function OverlapCard({ issue }: { issue: OverlapIssue }) {
 function GapCard({ issue }: { issue: GapIssue }) {
   const applyFix = useStore((s) => s.applyFix);
   const dismissIssue = useStore((s) => s.dismissIssue);
-  const skipIssue = useStore((s) => s.skipIssue);
   const setPreview = useStore((s) => s.setPreview);
   const [answer, setAnswer] = useState<'all' | 'part' | null>(null);
   const [from, setFrom] = useState(fmtClock(issue.start));
@@ -445,14 +455,7 @@ function GapCard({ issue }: { issue: GapIssue }) {
           )}
         </Group>
       )}
-      <Group gap="sm">
-        <Button size="md" disabled={!fix} onClick={() => fix && applyFix({ ...fix, device: 'web' })}>
-          {fix ? `Add ${fmtClock(fix.after[0].start)}–${fmtClock(fix.after[0].end ?? 0)} as ${issue.planTitle}` : 'Add time'}
-        </Button>
-        <Button size="md" variant="default" onClick={() => skipIssue(issue.id)}>
-          Skip for now
-        </Button>
-      </Group>
+      <Actions issue={issue} disabled={!fix} onApply={() => fix && applyFix({ ...fix, device: 'web' })} />
     </CardShell>
   );
 }
