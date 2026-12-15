@@ -12,7 +12,7 @@ export default function App() {
           Review yesterday
         </Text>
         <Text size="sm" c="dimmed">
-          Prototype · fake data · it is Tue 15 Dec, 09:12 for a freelancer on day two
+          It is Tue 15 Dec, 09:12 for a freelancer on day two
         </Text>
         <Group ml="auto" gap="xs">
           <Button size="compact-sm" variant="subtle" color="gray" leftSection={<IconRefresh size={14} />} onClick={reset}>
