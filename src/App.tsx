@@ -28,7 +28,7 @@ export default function App() {
             <WebApp />
           </div>
         </section>
-        <section className="device" style={{ width: 390, flexShrink: 0 }}>
+        <section className="device" style={{ flexShrink: 0 }}>
           <div className="device-label">Phone</div>
           <div className="phone-frame">
             <PhoneApp />

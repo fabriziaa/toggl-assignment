@@ -206,10 +206,10 @@ function TimerSheet({ running, runaway, now }: { running?: Entry; runaway?: Runa
       <Group justify="space-between" wrap="nowrap" align="center">
         <div style={{ minWidth: 0 }}>
           <Group gap={10} wrap="nowrap" align="baseline">
-            <Text fz={28} fw={800} style={{ fontVariantNumeric: 'tabular-nums', letterSpacing: '-0.01em', whiteSpace: 'nowrap' }}>
+            <Text fz={24} fw={800} style={{ fontVariantNumeric: 'tabular-nums', letterSpacing: '-0.01em', whiteSpace: 'nowrap' }}>
               {fmtLong(now - running.start)}
             </Text>
-            <Text fz={17} fw={600} truncate>
+            <Text fz={15} fw={600} truncate>
               {running.description}
             </Text>
           </Group>
@@ -235,7 +235,8 @@ function TimerSheet({ running, runaway, now }: { running?: Entry; runaway?: Runa
           </Text>
           <Group grow gap="xs" mt={10}>
             <Button
-              size="md"
+              size="sm"
+              px={8}
               onClick={() => {
                 const fix = stopFix(runaway, entries, runaway.suggestedEnd);
                 if (fix) applyFix({ ...fix, device: 'phone' });
@@ -243,7 +244,7 @@ function TimerSheet({ running, runaway, now }: { running?: Entry; runaway?: Runa
             >
               Stop at {fmtClock(runaway.suggestedEnd)}
             </Button>
-            <Button size="md" variant="default" onClick={() => stopTimer(running.id, now, 'phone')}>
+            <Button size="sm" px={8} variant="default" onClick={() => stopTimer(running.id, now, 'phone')}>
               Stop now
             </Button>
           </Group>

@@ -92,11 +92,12 @@ body {
   display: flex;
 }
 
+/* Same proportions as the Toggl mobile app on an iPhone (923 × 2000). */
 .phone-frame {
-  width: 390px;
-  flex: 1;
-  max-height: 820px;
-  min-height: 0;
+  --phone-h: min(820px, calc(100vh - 110px));
+  height: var(--phone-h);
+  width: calc(var(--phone-h) * 923 / 2000);
+  flex: none;
   border: 10px solid #2a282a;
   border-radius: 48px;
   overflow: hidden;
