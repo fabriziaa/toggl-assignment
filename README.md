@@ -1,8 +1,8 @@
 # toggl-assignment
 
-**Review yesterday**: a working prototype for fixing a messy day in Toggl Track on the web.
+It's 09:12 on Tuesday, a freelancer's second day on Toggl Track. The timer they started on their phone for a 16:30 call yesterday is still running. Two of yesterday's logs overlap, and nothing is logged from 14:30 to 16:30, which their plan had down as client work.
 
-A freelancer on day two opens Toggl on their laptop. Yesterday has a timer still running since 16:30, two logs that overlap, and two hours with nothing logged inside planned client time. The prototype lets them catch the running timer before it gets locked in and review yesterday one issue at a time.
+This prototype, **Review yesterday**, is how they'd fix that day on the web: Toggl catches the running timer before it gets saved at 16h 42m, then walks them through yesterday one issue at a time.
 
 ## Run it
 
@@ -15,13 +15,9 @@ npm run dev
 
 ## Things to try
 
-1. **Stop the running timer** from the top bar. Because it started yesterday, Toggl asks first and suggests stopping at 17:00, when the call's calendar event ended.
-2. **Start today's work** from the ▶ on Tuesday's "Onboarding deck" block or from the sidebar. Starting a timer would end yesterday's at the current time, so the same question comes up first.
-3. **Review yesterday** from the banner or the "3 issues" warning on Monday's header:
-   - each issue comes with a suggested fix that you can preview on the timeline before applying;
-   - the gap is asked as a question rather than suggested;
-   - every fix can be undone, and any issue can be marked as right;
-   - you can finish with issues skipped: they stay flagged on that day.
+1. Stop the running timer from the top bar. Because it started yesterday, Toggl asks first and suggests 17:00, when the call's calendar event ended.
+2. Start today's work from the ▶ on Tuesday's "Onboarding deck" block, or from the sidebar. That would also end yesterday's timer at the current time, so the same question comes up.
+3. Open the review from the banner or the "3 issues" warning on Monday. The timer and the overlap each come with a suggested fix you can preview on the timeline. For the unlogged gap, the review asks whether you were working. Every fix can be undone, an issue can be marked as right, and you can finish with something skipped: it stays flagged on Monday.
 
 ## How it's built
 

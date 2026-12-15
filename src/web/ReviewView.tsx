@@ -359,8 +359,8 @@ function OverlapCard({ issue }: { issue: OverlapIssue }) {
       reason={
         issue.sameWork ? (
           <>
-            Same client and description, one logged on the {a?.source} and one on your {b?.source}. It looks like the
-            same work tracked twice, so Lumen Studio would be billed for {fmtClock(issue.start)}–{fmtClock(issue.end)} twice.
+            Same client and description, one logged on the {a?.source} and one on your {b?.source}. If it&apos;s the same
+            work, Lumen Studio would be billed twice for {fmtClock(issue.start)}–{fmtClock(issue.end)}.
           </>
         ) : (
           <>These two logs cover the same minutes, so that time would be billed twice.</>
