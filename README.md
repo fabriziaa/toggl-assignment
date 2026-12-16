@@ -1,5 +1,7 @@
 # toggl-assignment
 
+**Try it live: https://toggl-assignment-omega.vercel.app/** (best on a desktop screen, 1440px wide or more)
+
 It's 09:12 on Tuesday, a freelancer's second day on Toggl Track. The timer they started on their phone for a 16:30 call yesterday is still running. Two of yesterday's logs overlap, and nothing is logged from 14:30 to 16:30, which their plan had down as client work.
 
 This prototype, **Review yesterday**, is how they'd fix that day on the web and see the result on their phone: Toggl catches the running timer before it gets saved at 16h 42m, walks them through yesterday one issue at a time, and the phone shows the same corrected day.
