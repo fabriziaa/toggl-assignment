@@ -153,7 +153,7 @@ export default function ReviewTimeline({ entries, openIssues, activeIssueId, pre
                 right: 6,
                 bottom: 4,
                 background: 'var(--t-pink)',
-                color: '#131213',
+                color: 'var(--t-on-accent)',
                 borderRadius: 4,
                 padding: '1px 6px',
                 fontSize: 11,

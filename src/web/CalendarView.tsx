@@ -54,7 +54,7 @@ export default function CalendarView({ now, onStart }: { now: number; onStart: (
           const dayIssues = day === YESTERDAY ? issues : [];
           return (
             <Group key={day} className="cal-col" px="md" py={10} gap="sm" wrap="nowrap" align="center">
-              <Text fz={22} fw={400} c={day === TODAY ? 'pink.5' : 'white'}>
+              <Text fz={22} fw={400} c={day === TODAY ? 'pink.5' : 'var(--t-text)'}>
                 {DAY_NUM[day]}
               </Text>
               <div style={{ flex: 1, minWidth: 0 }}>
@@ -73,7 +73,7 @@ export default function CalendarView({ now, onStart }: { now: number; onStart: (
                   style={{
                     background: 'var(--t-warn-bg)',
                     color: 'var(--t-warn)',
-                    border: '1px solid #5a4a28',
+                    border: '1px solid var(--t-warn-border)',
                     borderRadius: 999,
                     padding: '4px 10px',
                     fontSize: 12,

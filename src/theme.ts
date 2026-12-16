@@ -1,6 +1,6 @@
 import { createTheme, type MantineColorsTuple } from '@mantine/core';
 
-// Palette sampled from Toggl's web app (dark theme).
+// Dark palette sampled from Toggl's web app; light tokens live in index.css.
 export const T = {
   sidebar: '#000000',
   bg: '#1C1A1C',
@@ -54,7 +54,7 @@ const font = 'Inter, ui-sans-serif, system-ui, sans-serif';
 
 export const theme = createTheme({
   primaryColor: 'pink',
-  primaryShade: 5,
+  primaryShade: { light: 6, dark: 5 },
   autoContrast: true,
   luminanceThreshold: 0.35,
   colors: { pink, dark },

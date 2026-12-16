@@ -77,7 +77,7 @@ export default function ReviewView({ now }: { now: number }) {
             Billable to Lumen Studio
           </Text>
           {Math.round(was) !== Math.round(billable) && (
-            <Text size="md" c="dark.3" td="line-through" style={{ whiteSpace: 'nowrap' }}>
+            <Text size="md" c="var(--t-muted)" td="line-through" style={{ whiteSpace: 'nowrap' }}>
               {fmtDur(was)}
             </Text>
           )}
@@ -192,7 +192,7 @@ function CardShell({ issue, reason, children }: { issue: Issue; reason: React.Re
     <Paper p="lg" withBorder style={{ borderColor: 'var(--t-pink)', borderWidth: 1.5 }}>
       <Stack gap="md">
         <Group gap="sm" wrap="nowrap" align="flex-start">
-          <ThemeIcon radius="xl" size={26} color="yellow.4" c="#131213" style={{ background: 'var(--t-warn)' }}>
+          <ThemeIcon radius="xl" size={26} color="yellow.4" c="var(--t-on-accent)" style={{ background: 'var(--t-warn)' }}>
             {NUM[issue.kind]}
           </ThemeIcon>
           <div>

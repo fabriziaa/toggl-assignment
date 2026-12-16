@@ -53,7 +53,7 @@ export default function DoneView({ now }: { now: number }) {
                   bottom: 0,
                   left: pct(e.start),
                   width: `calc(${pct(effectiveEnd(e, now))} - ${pct(e.start)})`,
-                  background: e.source === 'review' ? '#8a5282' : 'var(--t-pink)',
+                  background: e.source === 'review' ? 'var(--t-pink-deep)' : 'var(--t-pink)',
                   borderRight: '1px solid var(--t-bg)',
                 }}
               />

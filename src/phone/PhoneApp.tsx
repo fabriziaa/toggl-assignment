@@ -69,7 +69,7 @@ export default function PhoneApp() {
         <div className="phone-toast" role="status">
           {syncing ? (
             <Group gap="xs">
-              <Loader size={14} color="#131213" />
+              <Loader size={14} color="var(--t-on-accent)" />
               <span>Syncing changes from the web…</span>
             </Group>
           ) : (
