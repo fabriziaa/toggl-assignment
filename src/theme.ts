@@ -1,6 +1,6 @@
 import { createTheme, type MantineColorsTuple } from '@mantine/core';
 
-// Dark palette sampled from Toggl's web app; light tokens live in index.css.
+// Palette sampled from Toggl's web app. Light-mode buttons use shade 6, Toggl's light accent.
 export const T = {
   sidebar: '#000000',
   bg: '#1C1A1C',
@@ -31,7 +31,7 @@ const pink: MantineColorsTuple = [
   '#D49FCB',
   '#C987BF',
   '#C282B9',
-  '#A9679F',
+  '#A84C9D',
   '#8A5282',
   '#6B3E65',
   '#371F34',
