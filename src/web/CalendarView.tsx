@@ -34,7 +34,10 @@ export default function CalendarView({ now, onStart }: { now: number; onStart: (
           px="md"
           py={10}
           wrap="nowrap"
-          style={{ background: 'var(--t-pink-bg)', borderBottom: '1px solid var(--t-pink-border)' }}
+          style={{
+            background: 'var(--t-pink-bg)',
+            borderBottom: '1px solid var(--t-pink-border)',
+          }}
         >
           <IconAlertTriangle size={18} color="var(--t-warn)" style={{ flexShrink: 0 }} />
           <Text size="sm" style={{ flex: 1 }}>
@@ -53,40 +56,47 @@ export default function CalendarView({ now, onStart }: { now: number; onStart: (
         {[YESTERDAY, TODAY].map((day) => {
           const dayIssues = day === YESTERDAY ? issues : [];
           return (
-            <Group key={day} className="cal-col" px="md" py={10} gap="sm" wrap="nowrap" align="center">
-              <Text fz={22} fw={400} c={day === TODAY ? 'pink.5' : 'var(--t-text)'}>
-                {DAY_NUM[day]}
-              </Text>
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <Text fw={600} size="sm">
-                  {DAY_SHORT[day]} {day === YESTERDAY ? '· Yesterday' : '· Today'}
+            <div key={day} className="cal-col">
+              <Group px="md" py={10} gap="sm" wrap="nowrap" align="center">
+                <Text fz={22} fw={400} c={day === TODAY ? 'pink.5' : 'var(--t-text)'}>
+                  {DAY_NUM[day]}
                 </Text>
-                <Text size="xs" c="dimmed">
-                  <span style={{ color: 'var(--t-pink)' }}>{fmtDur(dayTotal(entries, day, now))}</span> logged /{' '}
-                  {fmtDur(plannedTotal(planBlocks, day))} planned
-                </Text>
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <Text fw={600} size="sm">
+                    {DAY_SHORT[day]} {day === YESTERDAY ? '· Yesterday' : '· Today'}
+                  </Text>
+                  <Text size="xs" c="dimmed">
+                    <span style={{ color: 'var(--t-pink)' }}>{fmtDur(dayTotal(entries, day, now))}</span> logged /{' '}
+                    {fmtDur(plannedTotal(planBlocks, day))} planned
+                  </Text>
+                </div>
+                {dayIssues.length > 0 && (
+                  <UnstyledButton
+                    onClick={() => setView('review')}
+                    aria-label={`${dayIssues.length} issues on ${DAY_SHORT[day]}, review`}
+                    style={{
+                      background: 'var(--t-warn-bg)',
+                      color: 'var(--t-warn)',
+                      border: '1px solid var(--t-warn-border)',
+                      borderRadius: 999,
+                      padding: '4px 10px',
+                      fontSize: 12,
+                      fontWeight: 600,
+                      display: 'flex',
+                      gap: 6,
+                      alignItems: 'center',
+                    }}
+                  >
+                    <IconAlertTriangle size={13} /> {dayIssues.length} issue
+                    {dayIssues.length > 1 ? 's' : ''}
+                  </UnstyledButton>
+                )}
+              </Group>
+              <div className="cal-lane-labels">
+                <span style={{ left: '2%' }}>Logged</span>
+                <span style={{ left: '60%' }}>Planned</span>
               </div>
-              {dayIssues.length > 0 && (
-                <UnstyledButton
-                  onClick={() => setView('review')}
-                  aria-label={`${dayIssues.length} issues on ${DAY_SHORT[day]}, review`}
-                  style={{
-                    background: 'var(--t-warn-bg)',
-                    color: 'var(--t-warn)',
-                    border: '1px solid var(--t-warn-border)',
-                    borderRadius: 999,
-                    padding: '4px 10px',
-                    fontSize: 12,
-                    fontWeight: 600,
-                    display: 'flex',
-                    gap: 6,
-                    alignItems: 'center',
-                  }}
-                >
-                  <IconAlertTriangle size={13} /> {dayIssues.length} issue{dayIssues.length > 1 ? 's' : ''}
-                </UnstyledButton>
-              )}
-            </Group>
+            </div>
           );
         })}
       </div>
@@ -131,7 +141,12 @@ function DayColumn({ day, now, onStart }: { day: number; now: number; onStart: (
           <div
             key={p.id}
             className="block block-plan"
-            style={{ top: y(p.start - base) + 1, height: y(p.end - base) - y(p.start - base) - 2, left: 6, width: '38%' }}
+            style={{
+              top: y(p.start - base) + 1,
+              height: y(p.end - base) - y(p.start - base) - 2,
+              left: '60%',
+              width: 'calc(38% - 6px)',
+            }}
           >
             <Group gap={4} justify="space-between" wrap="nowrap" align="flex-start">
               <div style={{ minWidth: 0 }}>
@@ -158,8 +173,8 @@ function DayColumn({ day, now, onStart }: { day: number; now: number; onStart: (
             style={{
               top: y(ev.start - base) + 1,
               height: y(ev.end - base) - y(ev.start - base) - 2,
-              left: '18%',
-              width: '22%',
+              left: '76%',
+              width: 'calc(22% - 6px)',
               zIndex: 1,
               padding: '2px 6px',
               fontSize: 11,
@@ -167,7 +182,15 @@ function DayColumn({ day, now, onStart }: { day: number; now: number; onStart: (
           >
             <Group gap={4} wrap="nowrap">
               <IconBrandGoogle size={11} style={{ flexShrink: 0 }} />
-              <span style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{ev.title}</span>
+              <span
+                style={{
+                  whiteSpace: 'nowrap',
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis',
+                }}
+              >
+                {ev.title}
+              </span>
             </Group>
           </div>
         ))}
@@ -185,7 +208,12 @@ function DayColumn({ day, now, onStart }: { day: number; now: number; onStart: (
             >
               <div
                 className={`block ${entry.end === null ? 'block-running' : 'block-logged'}${continues ? ' fade-bottom' : ''}`}
-                style={{ top: top + 1, height: Math.max(bottom - top - 2, 18), left: `calc(${42 + lane * width}% )`, width: `calc(${width}% - 6px)` }}
+                style={{
+                  top: top + 1,
+                  height: Math.max(bottom - top - 2, 18),
+                  left: `calc(${2 + lane * width}% )`,
+                  width: `calc(${width}% - 6px)`,
+                }}
               >
                 <b>{entry.description}</b>
                 <div style={{ color: 'var(--t-dim)' }}>
@@ -203,7 +231,14 @@ function DayColumn({ day, now, onStart }: { day: number; now: number; onStart: (
             <div
               key={`carry-${entry.id}`}
               className="block block-running fade-top"
-              style={{ top: 0, height: y(clamp(end)), left: '42%', width: 'calc(56% - 6px)', display: 'flex', alignItems: 'flex-end' }}
+              style={{
+                top: 0,
+                height: y(clamp(end)),
+                left: '2%',
+                width: 'calc(56% - 6px)',
+                display: 'flex',
+                alignItems: 'flex-end',
+              }}
             >
               <span style={{ color: 'var(--t-dim)' }}>
                 {entry.description} · since yesterday {fmtClock(entry.start)}

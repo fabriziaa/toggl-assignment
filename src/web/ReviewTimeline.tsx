@@ -12,10 +12,11 @@ const HOUR_PX = 66;
 const y = (m: number) => ((Math.min(Math.max(m, START), END) - START) / 60) * HOUR_PX;
 const HEIGHT = y(END);
 
-const PLAN_LEFT = 52;
-const PLAN_W = 160;
-const LOG_LEFT = PLAN_LEFT + PLAN_W + 16;
+// Logged on the left, planned on the right, as in Toggl's split calendar view.
+const LOG_LEFT = 52;
 const LOG_W = 230;
+const PLAN_LEFT = LOG_LEFT + LOG_W + 16;
+const PLAN_W = 160;
 
 interface Props {
   entries: Entry[];
@@ -33,13 +34,13 @@ export default function ReviewTimeline({ entries, openIssues, activeIssueId, pre
   const events = calendarEvents.filter((e) => e.start < DAY);
 
   return (
-    <div style={{ position: 'relative', width: LOG_LEFT + LOG_W + 30 }}>
-      <Group gap={0} mb={10} pl={PLAN_LEFT}>
-        <Text size="xs" fw={600} c="dimmed" w={PLAN_W + 16}>
-          PLANNED
+    <div style={{ position: 'relative', width: PLAN_LEFT + PLAN_W + 30 }}>
+      <Group gap={0} mb={10} pl={LOG_LEFT}>
+        <Text size="xs" fw={600} c="dimmed" w={LOG_W + 16}>
+          LOGGED
         </Text>
         <Text size="xs" fw={600} c="dimmed">
-          LOGGED
+          PLANNED
         </Text>
       </Group>
       <div style={{ position: 'relative', height: HEIGHT + 10 }}>
@@ -48,7 +49,7 @@ export default function ReviewTimeline({ entries, openIssues, activeIssueId, pre
             <span className="hour-label" style={{ top: i * HOUR_PX, left: 0, right: 'auto' }}>
               {fmtClock(START + i * 60)}
             </span>
-            <div className="hour-line" style={{ top: i * HOUR_PX, left: PLAN_LEFT }} />
+            <div className="hour-line" style={{ top: i * HOUR_PX, left: LOG_LEFT }} />
           </div>
         ))}
 
