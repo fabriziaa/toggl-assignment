@@ -1,9 +1,9 @@
 import { ActionIcon, Button, CloseButton, Group, Text, Tooltip, UnstyledButton } from '@mantine/core';
-import { IconAlertTriangle, IconBrandGoogle, IconPlayerPlayFilled } from '@tabler/icons-react';
+import { IconAlertTriangle, IconBrandGoogle, IconCalendar, IconClockHour4, IconPlayerPlayFilled } from '@tabler/icons-react';
 import { useEffect, useRef } from 'react';
 import { calendarEvents, planBlocks, TODAY, YESTERDAY } from '../data/scenario';
 import { dayTotal, effectiveEnd, entriesOnDay, issueSummary, plannedTotal } from '../lib/issues';
-import { placeInLanes } from '../lib/layout';
+import { cascade, placeInLanes } from '../lib/layout';
 import { DAY, DAY_NUM, DAY_SHORT, dayOf, fmtClock, fmtDur } from '../lib/time';
 import { liveIssues, useStore } from '../store';
 
@@ -93,8 +93,12 @@ export default function CalendarView({ now, onStart }: { now: number; onStart: (
                 )}
               </Group>
               <div className="cal-lane-labels">
-                <span style={{ left: '2%' }}>Logged</span>
-                <span style={{ left: '60%' }}>Planned</span>
+                <span style={{ left: '1%' }}>
+                  <IconClockHour4 size={12} /> Logged
+                </span>
+                <span style={{ left: '51%' }}>
+                  <IconCalendar size={12} /> Planned
+                </span>
               </div>
             </div>
           );
@@ -144,8 +148,8 @@ function DayColumn({ day, now, onStart }: { day: number; now: number; onStart: (
             style={{
               top: y(p.start - base) + 1,
               height: y(p.end - base) - y(p.start - base) - 2,
-              left: '60%',
-              width: 'calc(38% - 6px)',
+              left: '51%',
+              width: 'calc(48% - 2px)',
             }}
           >
             <Group gap={4} justify="space-between" wrap="nowrap" align="flex-start">
@@ -173,8 +177,8 @@ function DayColumn({ day, now, onStart }: { day: number; now: number; onStart: (
             style={{
               top: y(ev.start - base) + 1,
               height: y(ev.end - base) - y(ev.start - base) - 2,
-              left: '76%',
-              width: 'calc(22% - 6px)',
+              left: '72%',
+              width: 'calc(27% - 6px)',
               zIndex: 1,
               padding: '2px 6px',
               fontSize: 11,
@@ -200,19 +204,20 @@ function DayColumn({ day, now, onStart }: { day: number; now: number; onStart: (
           const top = y(clamp(entry.start));
           const bottom = y(clamp(Math.min(end, base + DAY)));
           const continues = end > base + VIEW_END;
-          const width = 56 / lanes;
+          const { offset, width } = cascade(lane, lanes);
           return (
             <Tooltip
               key={entry.id}
               label={`${entry.description} · ${fmtClock(entry.start)}–${entry.end === null ? 'running' : fmtClock(entry.end)} · ${entry.source}`}
             >
               <div
-                className={`block ${entry.end === null ? 'block-running' : 'block-logged'}${continues ? ' fade-bottom' : ''}`}
+                className={`block ${entry.end === null ? 'block-running' : 'block-logged'}${lane > 0 ? ' block-stacked' : ''}${continues ? ' fade-bottom' : ''}`}
                 style={{
                   top: top + 1,
                   height: Math.max(bottom - top - 2, 18),
-                  left: `calc(${2 + lane * width}% )`,
-                  width: `calc(${width}% - 6px)`,
+                  left: `${1 + offset * 48}%`,
+                  width: `calc(${width * 48}% - 2px)`,
+                  zIndex: lane + 1,
                 }}
               >
                 <b>{entry.description}</b>
@@ -234,8 +239,8 @@ function DayColumn({ day, now, onStart }: { day: number; now: number; onStart: (
               style={{
                 top: 0,
                 height: y(clamp(end)),
-                left: '2%',
-                width: 'calc(56% - 6px)',
+                left: '1%',
+                width: 'calc(48% - 2px)',
                 display: 'flex',
                 alignItems: 'flex-end',
               }}

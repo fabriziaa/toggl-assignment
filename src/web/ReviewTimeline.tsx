@@ -1,8 +1,8 @@
 import { Group, Text } from '@mantine/core';
-import { IconBrandGoogle } from '@tabler/icons-react';
+import { IconBrandGoogle, IconCalendar, IconClockHour4 } from '@tabler/icons-react';
 import { calendarEvents, planBlocks, YESTERDAY, type Entry } from '../data/scenario';
 import { effectiveEnd, entriesOnDay, type Issue } from '../lib/issues';
-import { placeInLanes } from '../lib/layout';
+import { cascade, placeInLanes } from '../lib/layout';
 import { DAY, fmtClock, fmtDur } from '../lib/time';
 import type { Preview } from '../store';
 
@@ -14,9 +14,9 @@ const HEIGHT = y(END);
 
 // Logged on the left, planned on the right, as in Toggl's split calendar view.
 const LOG_LEFT = 52;
-const LOG_W = 230;
+const LOG_W = 195;
 const PLAN_LEFT = LOG_LEFT + LOG_W + 16;
-const PLAN_W = 160;
+const PLAN_W = 195;
 
 interface Props {
   entries: Entry[];
@@ -36,12 +36,18 @@ export default function ReviewTimeline({ entries, openIssues, activeIssueId, pre
   return (
     <div style={{ position: 'relative', width: PLAN_LEFT + PLAN_W + 30 }}>
       <Group gap={0} mb={10} pl={LOG_LEFT}>
-        <Text size="xs" fw={600} c="dimmed" w={LOG_W + 16}>
-          LOGGED
-        </Text>
-        <Text size="xs" fw={600} c="dimmed">
-          PLANNED
-        </Text>
+        <Group gap={4} w={LOG_W + 16} c="dimmed">
+          <IconClockHour4 size={13} />
+          <Text size="xs" fw={600} c="dimmed">
+            LOGGED
+          </Text>
+        </Group>
+        <Group gap={4} c="dimmed">
+          <IconCalendar size={13} />
+          <Text size="xs" fw={600} c="dimmed">
+            PLANNED
+          </Text>
+        </Group>
       </Group>
       <div style={{ position: 'relative', height: HEIGHT + 10 }}>
         {Array.from({ length: (END - START) / 60 + 1 }, (_, i) => (
@@ -105,17 +111,18 @@ export default function ReviewTimeline({ entries, openIssues, activeIssueId, pre
 
         {placed.map(({ entry, lane, lanes }) => {
           const end = effectiveEnd(entry, now);
-          const w = LOG_W / lanes;
+          const { offset, width } = cascade(lane, lanes);
           const overflows = end > END;
           return (
             <div
               key={entry.id}
-              className={`block ${entry.end === null ? 'block-running' : 'block-logged'}${removed.has(entry.id) ? ' block-ghost-remove' : ''}${overflows ? ' fade-bottom' : ''}`}
+              className={`block ${entry.end === null ? 'block-running' : 'block-logged'}${lane > 0 ? ' block-stacked' : ''}${removed.has(entry.id) ? ' block-ghost-remove' : ''}${overflows ? ' fade-bottom' : ''}`}
               style={{
                 top: y(entry.start) + 1,
                 height: Math.max(y(end) - y(entry.start) - 2, 18),
-                left: LOG_LEFT + lane * w,
-                width: w - 4,
+                left: LOG_LEFT + offset * LOG_W,
+                width: width * LOG_W - 4,
+                zIndex: lane + 1,
               }}
             >
               <b>{entry.description}</b>

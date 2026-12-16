@@ -38,3 +38,14 @@ export function placeInLanes(entries: Entry[], now: number): Placed[] {
   flush();
   return out;
 }
+
+/**
+ * Overlapping entries cascade like Google Calendar: each later lane starts further in
+ * and is drawn on top, instead of splitting the column into narrow strips.
+ * Returns the offset and width as fractions of the column.
+ */
+export function cascade(lane: number, lanes: number): { offset: number; width: number } {
+  const step = lanes > 1 ? 0.4 / (lanes - 1) : 0;
+  const offset = lane * step;
+  return { offset, width: 1 - offset };
+}
