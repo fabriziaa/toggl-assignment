@@ -1,5 +1,4 @@
-/* Theme tokens sampled from Toggl's light and dark themes. Dark is the default. */
-:root,
+/* Theme tokens sampled from Toggl's light and dark themes. Mantine's colour scheme picks the set. */
 :root[data-mantine-color-scheme='dark'] {
   --t-stage: #0b0a0b;
   --t-stage-line: #262426;
@@ -40,6 +39,7 @@
   --t-shadow: rgba(0, 0, 0, 0.5);
 }
 
+:root,
 :root[data-mantine-color-scheme='light'] {
   --t-stage: #e9e8e8;
   --t-stage-line: #cfcdcf;
