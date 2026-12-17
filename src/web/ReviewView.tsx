@@ -269,6 +269,7 @@ function Actions({
 function RunawayCard({ issue, now }: { issue: RunawayIssue; now: number }) {
   const entries = useStore((s) => s.entries);
   const applyFix = useStore((s) => s.applyFix);
+  const dismissIssue = useStore((s) => s.dismissIssue);
   const setPreview = useStore((s) => s.setPreview);
   const [choice, setChoice] = useState('suggested');
   const [custom, setCustom] = useState(fmtClock(issue.suggestedEnd));
@@ -277,8 +278,8 @@ function RunawayCard({ issue, now }: { issue: RunawayIssue; now: number }) {
   const end =
     choice === 'suggested'
       ? issue.suggestedEnd
-      : choice === 'later'
-        ? issue.suggestedEnd + 30
+      : choice === 'now'
+        ? now
         : customEnd !== null && customEnd > issue.start
           ? customEnd
           : null;
@@ -312,8 +313,8 @@ function RunawayCard({ issue, now }: { issue: RunawayIssue; now: number }) {
               </>
             }
           />
-          <Option value="later" label={<>Stop at {fmtClock(issue.suggestedEnd + 30)} · {fmtDur(issue.suggestedEnd + 30 - issue.start)}</>} />
           <Option value="custom" label="Stop at another time" />
+          <Option value="now" label={<>Stop now · {fmtDur(now - issue.start)}</>} />
         </Stack>
       </Radio.Group>
       {choice === 'custom' && (
@@ -330,8 +331,12 @@ function RunawayCard({ issue, now }: { issue: RunawayIssue; now: number }) {
       <Actions
         issue={issue}
         disabled={!fix}
-        onApply={() => fix && applyFix({ ...fix, device: 'web' })}
-        dismissLabel="It really ran this long"
+        onApply={() => {
+          if (!fix) return;
+          applyFix({ ...fix, device: 'web' });
+          // The stopped entry is still long; the user confirmed it, so don't flag it again.
+          if (choice === 'now') dismissIssue(issue);
+        }}
       />
     </CardShell>
   );
