@@ -113,6 +113,7 @@ export const useStore = create<State & Actions>((set, get) => ({
       return {
         entries: replaceEntries(s.entries, change.after, change.before),
         changes: s.changes.filter((c) => c.id !== changeId),
+        dismissed: s.dismissed.filter((i) => i.id !== change.issue.id),
         activeIssueId: change.issue.id,
         preview: null,
         phoneSync: { at: Date.now(), message: `Undone on web: ${change.label}` },
@@ -193,11 +194,13 @@ export function liveIssues(entries: Entry[], dismissed: Issue[], now: number, da
 /** Everything the review shows: fixed, marked right, skipped and open issues, in fix order. */
 export function reviewItems(state: State, now: number): ReviewItem[] {
   const open = liveIssues(state.entries, state.dismissed, now);
+  // An issue that was fixed and then confirmed (e.g. stopped now) shows once, as fixed.
+  const fixedIds = new Set(state.changes.map((c) => c.issue.id));
   const items: ReviewItem[] = [
     ...state.changes
       .filter((c) => c.issue.start < 1440)
       .map((c) => ({ issue: c.issue, status: 'fixed' as const, change: c })),
-    ...state.dismissed.map((issue) => ({ issue, status: 'dismissed' as const })),
+    ...state.dismissed.filter((i) => !fixedIds.has(i.id)).map((issue) => ({ issue, status: 'dismissed' as const })),
     ...open.map((issue) => ({
       issue,
       status: state.skipped.includes(issue.id) ? ('skipped' as const) : ('open' as const),
